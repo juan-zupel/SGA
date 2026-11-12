@@ -1,6 +1,6 @@
 GET http://localhost:3001/alumnos
 ###
-GET http://localhost:3001/alumnos/2001
+GET http://localhost:3001/alumnos/6328
 ###
 POST http://localhost:3001/alumnos
 Content-Type: application/json
@@ -12,7 +12,7 @@ Content-Type: application/json
     "correo": "Lucia@gmail.com"
 }
 ###
-PUT http://localhost:3001/alumnos/8563
+PUT http://localhost:3001/alumnos/820000
 Content-Type: application/json
 
 {
@@ -21,7 +21,7 @@ Content-Type: application/json
     "correo": "negrosanonimos@gmail.com"
 }
 ###
-DELETE http://localhost:3001/alumnos/8563
+DELETE http://localhost:3001/alumnos/820000
 
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -91,3 +91,15 @@ Content-Type: application/json
     "email": "ramonramsesIV@gmail.com", 
     "password": "ramseselmascapito_:P"
 }
+
+###
+GET http://localhost:3001/alumnos
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZThjZDM1YTg3YmEyNWZlMDZhNjBjNiIsInJvbCI6ImFkbWluIiwiaWF0IjoxNzk0NTA4MDYyLCJleHAiOjE3OTQ1MTE2NjJ9.wDwwJvCYBFsmoOQJCfhOCiZAipCcbE6Fvpo_hal_VhI
+
+###
+GET http://localhost:3001/docentes
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZThjZDM1YTg3YmEyNWZlMDZhNjBjNiIsInJvbCI6ImFkbWluIiwiaWF0IjoxNzk0NTA4MTA3LCJleHAiOjE3OTQ1MTE3MDd9.zgWfjgF7Cs2L8MVcZ6IEME8o7OR0i0tkv0qVKYqvSNw
+
+###
+GET http://localhost:3001/materias
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZThjZDM1YTg3YmEyNWZlMDZhNjBjNiIsInJvbCI6ImFkbWluIiwiaWF0IjoxNzk0NTA4MTA3LCJleHAiOjE3OTQ1MTE3MDd9.zgWfjgF7Cs2L8MVcZ6IEME8o7OR0i0tkv0qVKYqvSNw
