@@ -18,7 +18,11 @@ function SelectorTema() {
 
     return (
         <Box sx={{display: "flex", justifyContent: "center", m: 0, width: "auto"}}>
-            <MaterialUISwitch checked={modoOscuro} onChange={cambiarModo} inputProps={{"aria-laber": "Cambiar a modo claro/oscuro"}} />
+            <MaterialUISwitch 
+                checked={modoOscuro} 
+                onChange={cambiarModo} 
+                slotProps={{ input: { "aria-label": "Cambiar a modo claro/oscuro" } }}
+                />
         </Box>
     )
 }

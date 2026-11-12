@@ -6,7 +6,7 @@ async function obtenerDocentes(req, res) {
     const docente = await Docente.find();
     return res.json(docente);
 }
-
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 async function obtenerDocenteUnico(req, res) {
     const docente = await Docente.findOne({legajo: Number(req.params.id)});
     if (!docente) {
@@ -16,7 +16,7 @@ async function obtenerDocenteUnico(req, res) {
     };
     return res.json(docente);
 }
-
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 async function crearDocente(req, res) {
     const {legajo, nombre, especialidad, correo} = req.body;
     if (!legajo || !nombre || !especialidad || !correo) {
@@ -43,7 +43,7 @@ async function crearDocente(req, res) {
     const nuevoDocente = await Docente.create({legajo, nombre, especialidad, correo});
     return res.json(nuevoDocente);
 }
-
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 async function eliminarDocente(req, res) {
     const docente = await Docente.findOneAndDelete({legajo: Number(req.params.id)});
     if (!docente) {
@@ -55,7 +55,7 @@ async function eliminarDocente(req, res) {
         mensaje: "Docente eliminado con exito"
     });
 }
-
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 async function modificarDocente(req, res) {
     const {nombre, especialidad, correo} = req.body;
     const docente = await Docente.findOneAndUpdate(

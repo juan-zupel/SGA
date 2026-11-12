@@ -6,6 +6,7 @@ const API_MATERIAS = "http://localhost:3001/materias"
 function FormularioMateria({ onMateriaCreada, materiaEditar, onCancelar }) {
     const nombreInputRef = useRef(null);
     const { notificar } = useNotificaciones();
+    // const [mensaje, setMensaje] = useState("");
     
     const [formulario, setFormulario] = useState({
         codigo: String(materiaEditar?.codigo ?? ""),
@@ -56,7 +57,8 @@ function FormularioMateria({ onMateriaCreada, materiaEditar, onCancelar }) {
                 method: editando ? "PUT" : "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(materia)
-            })
+            });
+            // setMensaje(await respuesta.mensaje);
             if (!respuesta.ok) {
                 throw new Error(`No se pudo guardar la materia. Estado HTTP: ${respuesta.status}, Error: ${error.message}`)
             }
@@ -212,7 +214,7 @@ function FormularioMateria({ onMateriaCreada, materiaEditar, onCancelar }) {
                         name="descripcion"
                         value={formulario.descripcion}
                         onChange={manejarCambio}
-                        required
+                        required            //quitar required
                     />
                 </Box>
                 <Box>
@@ -220,8 +222,7 @@ function FormularioMateria({ onMateriaCreada, materiaEditar, onCancelar }) {
                     <input
                         type="number"
                         min="0"
-                        max="4"
-                        readOnly="true"
+                        readonly
                         id="cargaHoraria"
                         name="cargaHoraria"
                         value={formulario.cargaHoraria}
@@ -239,8 +240,8 @@ function FormularioMateria({ onMateriaCreada, materiaEditar, onCancelar }) {
                         required
                     >
                         <option value="" disabled>Seleccione un estado</option>
-                        <option value={true}>Verdadero</option>
-                        <option value={false}>Falso</option>
+                        <option value={true}>Activo</option>
+                        <option value={false}>Inactivo</option>
                     </select>
                 </Box>
                 <button type="submit" disabled={guardando}>
@@ -252,6 +253,7 @@ function FormularioMateria({ onMateriaCreada, materiaEditar, onCancelar }) {
                     </button>
                 )}
                 {error && <Box component="p" role="alert">{error}</Box>}
+                {/* {error && <Box component="p" role="alert">{mensaje}</Box>} */}
             </Box>
         </Box>
     )

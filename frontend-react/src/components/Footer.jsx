@@ -21,7 +21,7 @@ function Footer() {
             }}
         >
             <Box component="p" sx={{ m: 0 }}>Sistema de Gestión Académica</Box>
-            <Box component="p" sx={{ m: 0 }}>Proyecto de Programación 4</Box>
+            <Box component="p" sx={{ m: 0 }}>Proyecto de Programación IV</Box>
         </Box>
     )
 }
