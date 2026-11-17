@@ -2,6 +2,9 @@ import Box from "@mui/material/Box";
 import MuiLink from "@mui/material/Link";
 import { Link as RouterLink } from "react-router-dom";
 import SelectorTema from "./SelectorTema";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/useAuth";
+import { Button } from "@mui/material";
 
 const enlaces = [
     { to: "/", label: "Inicio" },
@@ -12,6 +15,15 @@ const enlaces = [
 ];
 
 export default function Header() {
+
+    const { cerrarSesion } = useAuth()
+    const navigate = useNavigate()
+
+    const logout = () => {
+        cerrarSesion()
+        navigate("/login")
+    }
+
     return (
         <Box
             component="header"
@@ -126,6 +138,14 @@ export default function Header() {
                         >
                             Tema
                         </Box>
+                        <Button
+                            type="button"
+                            color="inherit"
+                            variant="outlined"
+                            onClick={logout}
+                            sx={{ textTransform: "none", fontWeight: 600 }}>
+                            Cerrar Sesion
+                        </Button>
                         <SelectorTema />
                     </Box>
                 </Box>

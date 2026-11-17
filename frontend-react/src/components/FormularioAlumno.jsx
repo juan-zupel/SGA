@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import { useNotificaciones } from "../contextoNotificaciones";
+import { useAuth } from "../context/useAuth";
 const API_ALUMNOS = "http://localhost:3001/alumnos"
 
 function FormularioAlumno({ onAlumnoCreado, alumnoEditar, onCancelar }) {
@@ -16,6 +17,7 @@ function FormularioAlumno({ onAlumnoCreado, alumnoEditar, onCancelar }) {
     
     const [error, setError] = useState("")
     const [guardando, setGuardando] = useState(false)
+    const { token } = useAuth()
 
     useEffect(() => {
         if (alumnoEditar) {
@@ -49,7 +51,7 @@ function FormularioAlumno({ onAlumnoCreado, alumnoEditar, onCancelar }) {
         try {
             const respuesta = await fetch(url, {
                 method: editando ? "PUT" : "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json", authorization: `Bearer ${token}` },
                 body: JSON.stringify(alumno)
             })
             if (!respuesta.ok) {

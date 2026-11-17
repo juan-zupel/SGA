@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Box from "@mui/material/Box";
 import { ConfirmarEliminacionDialog } from "./Notificaciones";
 import { useNotificaciones } from "../contextoNotificaciones";
+import { useAuth } from "../context/useAuth";
 const API_ALUMNOS = "http://localhost:3001/alumnos";
 
 export function ListaAlumnos({ actualizar, onAlumnoCreado, onEditarAlumno }) {
@@ -9,6 +10,7 @@ export function ListaAlumnos({ actualizar, onAlumnoCreado, onEditarAlumno }) {
     const [alumnos, setAlumnos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("")
+    const { token } = useAuth()
     const [alumnoPendienteEliminar, setAlumnoPendienteEliminar] = useState(null);
     const { notificar } = useNotificaciones();
 
@@ -23,7 +25,11 @@ export function ListaAlumnos({ actualizar, onAlumnoCreado, onEditarAlumno }) {
         try {
             
             const respuesta = await fetch(`${API_ALUMNOS}/${legajo}`,
-                { method: "DELETE" }
+                { method: "DELETE", 
+                    headers: {
+                        authorization: `Bearer ${token}`
+                    }
+                 }
             );
 
             if (!respuesta.ok) {
@@ -47,7 +53,9 @@ export function ListaAlumnos({ actualizar, onAlumnoCreado, onEditarAlumno }) {
             setError("");
 
             try {
-                const respuesta = await fetch(API_ALUMNOS);
+                const respuesta = await fetch(API_ALUMNOS, {
+                    headers: {authorization: `Bearer ${token}`}
+                });
 
                 if (!respuesta.ok) {
                     throw new Error("No se pudo obtener la lista")
