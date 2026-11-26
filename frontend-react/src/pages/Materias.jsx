@@ -12,12 +12,13 @@ export default function Materias() {
         setMateriaEditar(null);
     }
 
-    function seleccionarMateria(materia) {
-        setMateriaEditar(materia);
-    }
-
     function cancelarEdicion() {
         setMateriaEditar(null);
+    }
+
+    function seleccionarMateria(alumno) {
+        setMateriaEditar(alumno)
+        window.scrollTo({ top: 0, behavior: "smooth" }) // smooth hace que se desplace de forma suave
     }
 
     return (

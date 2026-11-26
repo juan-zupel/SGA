@@ -12,12 +12,13 @@ export default function Docentes() {
         setDocenteEditar(null);
     }
 
-    function seleccionarDocente(docente) {
-        setDocenteEditar(docente);
-    }
-
     function cancelarEdicion() {
         setDocenteEditar(null);
+    }
+
+    function seleccionarDocente(alumno) {
+        setDocenteEditar(alumno)
+        window.scrollTo({ top: 0, behavior: "smooth" }) // smooth hace que se desplace de forma suave
     }
 
     return (

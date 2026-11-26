@@ -26,7 +26,7 @@ app.use("/auth", authRoutes);
 const conectarBD = require("./config/database");
 
 // Se guarda en una constante el puerto en el que corre el servidor
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 3000;
 
 // Se ejecuta la funcion encargada de hacer la conexion con la base de datos
 conectarBD();

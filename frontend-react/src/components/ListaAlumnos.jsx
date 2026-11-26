@@ -10,7 +10,7 @@ export function ListaAlumnos({ actualizar, onAlumnoCreado, onEditarAlumno }) {
     const [alumnos, setAlumnos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("")
-    const { token } = useAuth()
+    const { token, usuario } = useAuth()
     const [alumnoPendienteEliminar, setAlumnoPendienteEliminar] = useState(null);
     const { notificar } = useNotificaciones();
 
@@ -23,13 +23,14 @@ export function ListaAlumnos({ actualizar, onAlumnoCreado, onEditarAlumno }) {
         setAlumnoPendienteEliminar(null);
 
         try {
-            
+
             const respuesta = await fetch(`${API_ALUMNOS}/${legajo}`,
-                { method: "DELETE", 
+                {
+                    method: "DELETE",
                     headers: {
                         authorization: `Bearer ${token}`
                     }
-                 }
+                }
             );
 
             if (!respuesta.ok) {
@@ -39,7 +40,7 @@ export function ListaAlumnos({ actualizar, onAlumnoCreado, onEditarAlumno }) {
             notificar("El alumno ha sido eliminado correctamente");
             onAlumnoCreado();
 
-        } catch(error) {
+        } catch (error) {
             console.error("Error al eliminar: ", error);
             notificar(error.message || "No se pudo eliminar al Alumno", "error");
         }
@@ -54,7 +55,7 @@ export function ListaAlumnos({ actualizar, onAlumnoCreado, onEditarAlumno }) {
 
             try {
                 const respuesta = await fetch(API_ALUMNOS, {
-                    headers: {authorization: `Bearer ${token}`}
+                    headers: { authorization: `Bearer ${token}` }
                 });
 
                 if (!respuesta.ok) {
@@ -223,8 +224,12 @@ export function ListaAlumnos({ actualizar, onAlumnoCreado, onEditarAlumno }) {
                                         }
                                     }}
                                 >
-                                    <button type="button" onClick={() => onEditarAlumno(alumno)}>Editar</button>
-                                    <button type="button" onClick={() => setAlumnoPendienteEliminar(alumno)}>Eliminar</button>
+                                    {usuario ?.rol === "admin" && (
+                                        <>
+                                        <button type="button" onClick={() => onEditarAlumno(alumno)}>Editar</button>
+                                        <button type="button" onClick={() => setAlumnoPendienteEliminar(alumno)}>Eliminar</button>
+                                        </>
+                                    )}
                                 </Box>
                             </Box>
                         ))}

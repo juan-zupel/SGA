@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 const AuthProvider = ({ children }) => {
     const [token, setToken] = useState(() => localStorage.getItem("token"))
     const [cargando, setCargando] = useState(true)
+    const [usuario, setUsuario] = useState(null)
 
     const cerrarSesion = () => {
         localStorage.removeItem("token")
@@ -39,7 +40,7 @@ const AuthProvider = ({ children }) => {
     }, [])
 
     return(
-        <AuthContext.Provider value={{token, setToken, cerrarSesion, cargando}} >
+        <AuthContext.Provider value={{token, setToken, cerrarSesion, cargando, usuario, setUsuario}} >
             {children}
         </AuthContext.Provider>
     )

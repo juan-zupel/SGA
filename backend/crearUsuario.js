@@ -7,8 +7,8 @@ const Usuario = require("./models/Usuario");
 async function crearUsuario() {
     try {
         await mongoose.connect(process.env.MONGO_URI);
-        const email = "ramonramsesIV@gmail.com";
-        const password = "ramseselmascapito_:P";
+        const email = "ramon@gmail.com";
+        const password = "4321";
 
         const hash = await bcrypt.hash(password, 10)
 
