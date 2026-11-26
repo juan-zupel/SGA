@@ -23,7 +23,7 @@ const AuthProvider = ({ children }) => {
             }
 
             try{
-                const respuesta = await fetch("http://localhost:3001/alumnos", 
+                const respuesta = await fetch(API_URL, 
                     {headers: {Authorization: `Bearer ${tokenGuardado}`}}
                 )
 
