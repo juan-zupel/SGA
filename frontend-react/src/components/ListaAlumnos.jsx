@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import { ConfirmarEliminacionDialog } from "./Notificaciones";
 import { useNotificaciones } from "../contextoNotificaciones";
 import { useAuth } from "../context/useAuth";
-const API_ALUMNOS = "http://localhost:3001/alumnos";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export function ListaAlumnos({ actualizar, onAlumnoCreado, onEditarAlumno }) {
 
@@ -24,7 +24,7 @@ export function ListaAlumnos({ actualizar, onAlumnoCreado, onEditarAlumno }) {
 
         try {
 
-            const respuesta = await fetch(`${API_ALUMNOS}/${legajo}`,
+            const respuesta = await fetch(`${API_URL}/${legajo}`,
                 {
                     method: "DELETE",
                     headers: {
@@ -54,7 +54,7 @@ export function ListaAlumnos({ actualizar, onAlumnoCreado, onEditarAlumno }) {
             setError("");
 
             try {
-                const respuesta = await fetch(API_ALUMNOS, {
+                const respuesta = await fetch(API_URL, {
                     headers: { authorization: `Bearer ${token}` }
                 });
 

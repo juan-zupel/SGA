@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import { useNotificaciones } from "../contextoNotificaciones";
-const API_DOCENTES = "http://localhost:3001/docentes"
+const API_URL = import.meta.env.VITE_API_URL;
 
 function FormularioDocente({ onDocenteCreado, docenteEditar, onCancelar }) {
     const nombreInputRef = useRef(null);
@@ -43,8 +43,8 @@ function FormularioDocente({ onDocenteCreado, docenteEditar, onCancelar }) {
         };
         const editando = Boolean(docenteEditar);
         const url = editando 
-            ? `${API_DOCENTES}/${docenteEditar.legajo}` 
-            : API_DOCENTES;
+            ? `${API_URL}/${docenteEditar.legajo}` 
+            : API_URL;
 
         try {
             const respuesta = await fetch(url, {

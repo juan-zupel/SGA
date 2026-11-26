@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import { useNotificaciones } from "../contextoNotificaciones";
-const API_MATERIAS = "http://localhost:3001/materias"
+const API_URL = import.meta.env.VITE_API_URL;
 
 function FormularioMateria({ onMateriaCreada, materiaEditar, onCancelar }) {
     const nombreInputRef = useRef(null);
@@ -48,8 +48,8 @@ function FormularioMateria({ onMateriaCreada, materiaEditar, onCancelar }) {
 
         const editando = Boolean(materiaEditar);
         const url = editando 
-            ? `${API_MATERIAS}/${materiaEditar.codigo}` 
-            : API_MATERIAS;
+            ? `${API_URL}/${materiaEditar.codigo}` 
+            : API_URL;
 
         try {
             const metodo = editando ? "PUT" : "POST";

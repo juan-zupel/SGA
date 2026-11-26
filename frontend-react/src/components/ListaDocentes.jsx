@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Box from "@mui/material/Box";
 import { ConfirmarEliminacionDialog } from "./Notificaciones";
 import { useNotificaciones } from "../contextoNotificaciones";
-const API_DOCENTES = "http://localhost:3001/docentes";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export function ListaDocentes({ actualizar, onDocenteCreado, onEditarDocente }) {
 
@@ -22,7 +22,7 @@ export function ListaDocentes({ actualizar, onDocenteCreado, onEditarDocente }) 
 
         try {
             
-            const respuesta = await fetch(`${API_DOCENTES}/${legajo}`,
+            const respuesta = await fetch(`${API_URL}/${legajo}`,
                 { method: "DELETE" }
             );
 
@@ -47,7 +47,7 @@ export function ListaDocentes({ actualizar, onDocenteCreado, onEditarDocente }) 
             setError("");
 
             try {
-                const respuesta = await fetch(API_DOCENTES);
+                const respuesta = await fetch(API_URL);
 
                 if (!respuesta.ok) {
                     throw new Error("No se pudo obtener la lista")

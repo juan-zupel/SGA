@@ -3,6 +3,7 @@ import { useTheme } from "@mui/material/styles";
 import { useState } from "react";
 import { useAuth } from "../context/useAuth";
 import { useNavigate } from "react-router-dom"
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function Login() {
     const navigate = useNavigate()
@@ -24,7 +25,7 @@ export default function Login() {
         setMensaje("");
 
         try {
-            const respuesta = await fetch("http://localhost:3001/auth/login", {
+            const respuesta = await fetch(`${API_URL}/auth/login`, {
                 method: "POST", 
                 headers: {"Content-Type":"application/json"}, 
                 body: JSON.stringify({email, password})

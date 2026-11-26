@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import { useNotificaciones } from "../contextoNotificaciones";
 import { useAuth } from "../context/useAuth";
-const API_ALUMNOS = "http://localhost:3001/alumnos"
+const API_URL = import.meta.env.VITE_API_URL;
 
 function FormularioAlumno({ onAlumnoCreado, alumnoEditar, onCancelar }) {
     const nombreInputRef = useRef(null);
@@ -45,8 +45,8 @@ function FormularioAlumno({ onAlumnoCreado, alumnoEditar, onCancelar }) {
         };
         const editando = Boolean(alumnoEditar);
         const url = editando 
-            ? `${API_ALUMNOS}/${alumnoEditar.legajo}` 
-            : API_ALUMNOS;
+            ? `${API_URL}/${alumnoEditar.legajo}` 
+            : API_URL;
 
         try {
             const respuesta = await fetch(url, {

@@ -88,28 +88,26 @@ POST http://localhost:3001/auth/login
 Content-Type: application/json
 
 {
-    "email": "angel@gmail.com", 
-    "password": "1234"
+    "email": "ramon@gmail.com", 
+    "password": "4321"
 }
 
 ###
-GET http://localhost:3001/alumnos
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDg4MTdmNDYzOGJmNDE1M2Q3Y2QzOCIsInJvbCI6InVzdWFyaW8iLCJpYXQiOjE3OTU3MTk5MDMsImV4cCI6MTc5NTcyMzUwM30.I4Rnte7M4ZWlF6zAIOOtZ53WP_k_vZzkbWrYmy8ssH8
+GET https://sga-backend-prueba-66r3.onrender.com/alumnos
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDg4MTY0NTEyY2QzYjczYjI0YzA5OCIsInJvbCI6ImFkbWluIiwiaWF0IjoxNzk1NzI0NDA5LCJleHAiOjE3OTU3MjgwMDl9.S_ThnZd-BNwTZ0qcbuZnMBWLh2yYRigCOSI1H0gz9f8
+###
+DELETE https://sga-backend-prueba-66r3.onrender.com/alumnos/8328
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDg4MTY0NTEyY2QzYjczYjI0YzA5OCIsInJvbCI6ImFkbWluIiwiaWF0IjoxNzk1NzI0NDA5LCJleHAiOjE3OTU3MjgwMDl9.S_ThnZd-BNwTZ0qcbuZnMBWLh2yYRigCOSI1H0gz9f8
 
 ###
-DELETE http://localhost:3001/alumnos/8328
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDg4MTdmNDYzOGJmNDE1M2Q3Y2QzOCIsInJvbCI6InVzdWFyaW8iLCJpYXQiOjE3OTU3MTk5MDMsImV4cCI6MTc5NTcyMzUwM30.I4Rnte7M4ZWlF6zAIOOtZ53WP_k_vZzkbWrYmy8ssH8
+GET https://sga-backend-prueba-66r3.onrender.com/docentes
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDg4MTY0NTEyY2QzYjczYjI0YzA5OCIsInJvbCI6ImFkbWluIiwiaWF0IjoxNzk1NzI0MzEyLCJleHAiOjE3OTU3Mjc5MTJ9.EzObgG5O7XQEnLobj4fdNy4M6FHXS5fxp2l5f0n43rQ
+###
+GET https://sga-backend-prueba-66r3.onrender.com/materias
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDg4MTY0NTEyY2QzYjczYjI0YzA5OCIsInJvbCI6ImFkbWluIiwiaWF0IjoxNzk1NzI0MzEyLCJleHAiOjE3OTU3Mjc5MTJ9.EzObgG5O7XQEnLobj4fdNy4M6FHXS5fxp2l5f0n43rQ
 
 ###
-GET http://localhost:3001/docentes
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDg4MTY0NTEyY2QzYjczYjI0YzA5OCIsInJvbCI6ImFkbWluIiwiaWF0IjoxNzk1NzE5ODI4LCJleHAiOjE3OTU3MjM0Mjh9.5c93amcwxxI4HoAzq7LVfLXoPacrBkIaMCX38rZJH9o
-
-###
-GET http://localhost:3001/materias
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDg4MTY0NTEyY2QzYjczYjI0YzA5OCIsInJvbCI6ImFkbWluIiwiaWF0IjoxNzk1NzE5ODI4LCJleHAiOjE3OTU3MjM0Mjh9.5c93amcwxxI4HoAzq7LVfLXoPacrBkIaMCX38rZJH9o
-
-###
-POST https://sga-backend-prueba-66r3.onrender.com
+POST https://sga-backend-prueba-66r3.onrender.com/auth/login
 Content-Type: application/json
 
 {

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Box from "@mui/material/Box";
 import { ConfirmarEliminacionDialog } from "./Notificaciones";
 import { useNotificaciones } from "../contextoNotificaciones";
-const API_MATERIAS = "http://localhost:3001/materias";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export function ListaMaterias({ actualizar, onMateriaCreada, onEditarMateria }) {
 
@@ -22,7 +22,7 @@ export function ListaMaterias({ actualizar, onMateriaCreada, onEditarMateria }) 
 
         try {
             
-            const respuesta = await fetch(`${API_MATERIAS}/${codigo}`,
+            const respuesta = await fetch(`${API_URL}/${codigo}`,
                 { method: "DELETE" }
             );
 
@@ -47,7 +47,7 @@ export function ListaMaterias({ actualizar, onMateriaCreada, onEditarMateria }) 
             setError("");
 
             try {
-                const respuesta = await fetch(API_MATERIAS);
+                const respuesta = await fetch(API_URL);
 
                 if (!respuesta.ok) {
                     throw new Error("No se pudo obtener la lista")
